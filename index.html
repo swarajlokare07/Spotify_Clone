@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="email.css">
+    <link rel="icon" href="favicon.ico">
+    <title>Spotify - Web Player: Music for everyone</title>
+</head>
+
+<body>
+<div class="container flex bg-black">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="left border bg-black">
+
+        <div class="home border bg-grey b-m b-p rounded">
+            <div class="close" title="Close sidebar">
+                <img class="invert" src="close.svg" width="20" alt="Close">
+            </div>
+
+            <div class="logo flex">
+                <img class="invert" src="logo (1).svg" alt="Spotify">
+            </div>
+
+            <ul>
+                <li id="homeNav" class="navItem activeNav">
+                    <img class="invert" src="home.svg" alt="Home">
+                    <span>Home</span>
+                </li>
+                <li id="searchNav" class="navItem">
+                    <img class="invert" src="search.svg" alt="Search">
+                    <span>Search</span>
+                </li>
+            </ul>
+
+            <div class="searchBox" id="searchBox">
+                <input type="text" id="songSearchInput" placeholder="Search songs in playlist..." autocomplete="off">
+                <button type="button" id="clearSearchBtn" title="Clear search">&times;</button>
+            </div>
+        </div>
+
+        <div class="library border bg-grey rounded b-m b-p">
+            <div class="hadding">
+                <div class="haddingLeft">
+                    <img class="invert" src="playlist.svg" alt="Library">
+                    <h2>Your Library</h2>
+                </div>
+                <button type="button" id="createPlaylistSidebarBtn" class="createPlaylistBtn" title="Create an empty playlist">
+                    + Create
+                </button>
+            </div>
+
+            <div class="activePlaylistBar" id="activePlaylistBar">
+                <div class="activePlaylistMeta">
+                    <span id="activePlaylistName">Bright Songs</span>
+                    <span id="activePlaylistBadge" class="playlistBadge">Folder</span>
+                </div>
+                <button type="button" id="addMp3Btn" class="addMp3Btn hidden" title="Manually add downloaded .mp3 songs">
+                    + Add MP3
+                </button>
+                <input type="file" id="mp3FileInput" accept=".mp3,audio/mpeg" multiple hidden>
+            </div>
+
+            <div class="songList" id="songListContainer">
+                <ul></ul>
+            </div>
+
+            <footer class="footer">
+                <a href="#">Legal</a>
+                <a href="#">Safety &amp; Privacy</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookies</a>
+                <a href="#">About Ads</a>
+                <a href="#">Accessibility</a>
+            </footer>
+        </div>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="right border bg-grey rounded b-m b-p">
+
+        <div class="header">
+            <div class="nav flex">
+                <div class="hamburgerContainer" title="Open menu">
+                    <img class="invert" src="hamburger.svg" alt="Menu">
+                </div>
+            </div>
+
+            <div class="button" id="authButtons">
+                <button type="button" class="signupbtn">Sign up</button>
+                <button type="button" class="loginbtn">Log in</button>
+            </div>
+        </div>
+
+        <div class="playlistSectionHeader">
+            <h1 class="SpotifyPlaylist">Spotify Playlists</h1>
+            <button type="button" id="createPlaylistMainBtn" class="createPlaylistMainBtn">
+                + Create Playlist
+            </button>
+        </div>
+
+        <div class="cardcontainer" id="cardContainer">
+            <div data-folder="cs" class="card">
+                <div class="play">
+                    <img class="invert" src="play.svg" alt="Play">
+                </div>
+                <img src="songs/cs/cover.jpg" alt="I Love You cover">
+                <h3>I Love You</h3>
+                <p>Love is in the air</p>
+            </div>
+
+            <div data-folder="new" class="card">
+                <div class="play">
+                    <img class="invert" src="play.svg" alt="Play">
+                </div>
+                <img src="songs/new/cover2.jpg" alt="Bright Songs cover">
+                <h3>Bright Songs</h3>
+                <p>Bright Songs for you</p>
+            </div>
+
+            <div data-folder="ucs" class="card">
+                <div class="play">
+                    <img class="invert" src="play.svg" alt="Play">
+                </div>
+                <img src="https://i.scdn.co/image/ab67706f00000002b55b6074da1d43715fc16d6d" alt="Dark Horse cover">
+                <h3>Dark Horse</h3>
+                <p>Dark Songs for you</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= PLAYBAR ================= -->
+<div class="playbar">
+
+    <!-- LEFT -->
+    <div class="left-section">
+        <div class="songInfo">Select a song to play</div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center-section">
+        <div class="songbuttons">
+            <img id="previous" class="invert" src="prevsong.svg" width="22" alt="Previous" title="Previous">
+            <img id="play" class="invert" src="play.svg" width="28" alt="Play/Pause" title="Play / Pause">
+            <img id="next" class="invert" src="nextsong.svg" width="22" alt="Next" title="Next">
+        </div>
+
+        <div class="seekbar" id="seekbar">
+            <div class="seekbarFill" id="seekbarFill"></div>
+            <div class="circle" id="seekCircle"></div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-section">
+        <div class="songTime">0:00 / 0:00</div>
+
+        <div class="volume">
+            <img id="volumeIcon" class="invert" src="volume.svg" width="22" alt="Volume" title="Mute / Unmute">
+            <div class="range">
+                <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="Volume">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Playlist Modal -->
+<div class="customModal" id="playlistModal">
+    <div class="customModalBox">
+        <span class="closeModal" id="closePlaylistModal">&times;</span>
+        <h2>Create New Playlist</h2>
+        <p class="modalHint">Your playlist starts empty. Manually add your downloaded .mp3 songs after creating it.</p>
+
+        <form id="createPlaylistForm">
+            <label for="playlistNameInput">Playlist Name</label>
+            <input type="text" id="playlistNameInput" placeholder="e.g., My Downloaded Favorites" maxlength="50" required>
+
+            <label for="playlistDescInput">Description (optional)</label>
+            <input type="text" id="playlistDescInput" placeholder="e.g., Offline MP3 collection" maxlength="80">
+
+            <label for="playlistCoverInput">Cover Image (optional)</label>
+            <input type="file" id="playlistCoverInput" accept="image/*">
+
+            <div class="modalActions">
+                <button type="button" class="cancelModalBtn" id="cancelPlaylistBtn">Cancel</button>
+                <button type="submit" class="confirmModalBtn">Create Empty Playlist</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="authModal" id="authModal">
+    <div class="authBox">
+        <span class="closeAuth">&times;</span>
+        <h2 id="formTitle">Sign Up</h2>
+
+        <form id="authForm">
+            <input type="text" id="authFullName" placeholder="Full Name" required>
+            <input type="email" id="authEmail" placeholder="Email" required>
+            <input type="password" id="authPassword" placeholder="Password" required>
+
+            <label class="checkboxLabel">
+                <input type="checkbox" required>
+                <span>I agree to Terms &amp; Conditions</span>
+            </label>
+
+            <p class="toggleText">
+                Already have an account?
+                <span id="toggleAuth">Log in</span>
+            </p>
+            <p class="policyText">
+                By continuing, you agree to
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                and
+                <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+            </p>
+
+            <button type="submit">Continue</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toastNotification"></div>
+
+<script src="script.js" defer></script>
+<script src="email.js" defer></script>
+</body>
+</html>

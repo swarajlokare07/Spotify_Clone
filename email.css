@@ -1,0 +1,126 @@
+.authModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 2000;
+    padding: 16px;
+}
+
+.authBox {
+    background: #181818;
+    border: 1px solid #2e2e2e;
+    color: white;
+    padding: 24px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 360px;
+    position: relative;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+.closeAuth {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 24px;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.closeAuth:hover {
+    color: white;
+}
+
+.authBox h2 {
+    margin-bottom: 14px;
+    font-size: 20px;
+}
+
+.authBox form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.authBox input[type="text"],
+.authBox input[type="email"],
+.authBox input[type="password"] {
+    background: #242424;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    padding: 10px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+}
+
+.authBox input:focus {
+    border-color: #1fdf64;
+}
+
+.authBox button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1fdf64;
+    color: black;
+    font-weight: 700;
+    border: none;
+    border-radius: 20px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.authBox button:hover {
+    background: #1ed760;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.policyText,
+.toggleText {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+    font-size: 11px;
+    gap: 4px;
+    color: #b3b3b3;
+}
+
+.policyText a {
+    color: #1fdf64;
+    text-decoration: none;
+}
+
+.policyText a:hover {
+    text-decoration: underline;
+}
+
+.toggleText {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.toggleText span {
+    color: #1fdf64;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.toggleText span:hover {
+    text-decoration: underline;
+}
