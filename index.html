@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="email.css">
     <link rel="icon" href="favicon.ico">
@@ -94,7 +94,18 @@
             </div>
         </div>
 
-        <div class="playlistSectionHeader">
+        <div class="mobileSearchBar" id="mobileSearchBar">
+            <img class="invert" src="search.svg" width="18" alt="Search">
+            <input type="text" id="mobileSearchInput" placeholder="Search songs or playlists..." autocomplete="off">
+            <button type="button" id="mobileClearSearchBtn" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="mobileLibraryHeader" id="mobileLibraryHeader">
+            <h2>Your Library</h2>
+            <button type="button" id="mobileLibraryCreateBtn" class="createPlaylistMainBtn">+ Create</button>
+        </div>
+
+        <div class="playlistSectionHeader" id="playlistSectionHeader">
             <h1 class="SpotifyPlaylist">Spotify Playlists</h1>
             <button type="button" id="createPlaylistMainBtn" class="createPlaylistMainBtn">
                 + Create Playlist
@@ -109,6 +120,9 @@
                 <img src="songs/cs/cover.jpg" alt="I Love You cover">
                 <h3>I Love You</h3>
                 <p>Love is in the air</p>
+                <button type="button" class="cardMenuBtn" data-card-menu="folder" aria-label="Playlist options" title="Options">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
 
             <div data-folder="new" class="card">
@@ -118,6 +132,9 @@
                 <img src="songs/new/cover2.jpg" alt="Bright Songs cover">
                 <h3>Bright Songs</h3>
                 <p>Bright Songs for you</p>
+                <button type="button" class="cardMenuBtn" data-card-menu="folder" aria-label="Playlist options" title="Options">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
 
             <div data-folder="ucs" class="card">
@@ -127,8 +144,51 @@
                 <img src="https://i.scdn.co/image/ab67706f00000002b55b6074da1d43715fc16d6d" alt="Dark Horse cover">
                 <h3>Dark Horse</h3>
                 <p>Dark Songs for you</p>
+                <button type="button" class="cardMenuBtn" data-card-menu="folder" aria-label="Playlist options" title="Options">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
+
+        <!-- Mobile Home: Recent Songs -->
+        <section class="mobileSection" id="recentSongsSection">
+            <div class="mobileSectionHeader">
+                <h2>Recent Songs</h2>
+                <span class="mobileSectionSub" id="recentSongsSub">Recently played</span>
+            </div>
+            <div class="mobileTrackList" id="recentSongsList"></div>
+        </section>
+
+        <!-- Mobile Home & Library: Current Playlist -->
+        <section class="mobileSection" id="currentPlaylistSection">
+            <div class="mobileSectionHeader">
+                <div class="mobileSectionTitleGroup">
+                    <h2>Current Playlist</h2>
+                    <span class="playlistBadge" id="mobileActivePlaylistName">I Love You</span>
+                </div>
+                <button type="button" id="mobileAddMp3Btn" class="addMp3Btn hidden">+ Add MP3</button>
+            </div>
+            <div class="mobileTrackList" id="currentPlaylistList"></div>
+        </section>
+
+        <!-- Mobile Library: Liked Songs -->
+        <section class="mobileSection" id="likedSongsSection">
+            <div class="mobileSectionHeader">
+                <div class="mobileSectionTitleGroup">
+                    <h2>Liked Songs</h2>
+                    <span class="playlistBadge custom" id="likedSongsCount">0</span>
+                </div>
+            </div>
+            <div class="mobileTrackList" id="likedSongsList"></div>
+        </section>
+
+        <!-- Mobile Search Results -->
+        <section class="mobileSection" id="mobileSearchResultsSection">
+            <div class="mobileSectionHeader">
+                <h2>Search Results</h2>
+            </div>
+            <div class="mobileTrackList" id="mobileSearchResultsList"></div>
+        </section>
     </div>
 </div>
 
@@ -137,7 +197,11 @@
 
     <!-- LEFT -->
     <div class="left-section">
-        <div class="songInfo">Select a song to play</div>
+        <img id="playbarCover" class="playbarCover" src="songs/cs/cover.jpg" alt="Now playing cover">
+        <div class="songInfoWrap">
+            <div class="songInfo">Select a song to play</div>
+            <div class="songArtistMobile" id="songArtistMobile">Ready to play</div>
+        </div>
     </div>
 
     <!-- CENTER -->
@@ -164,6 +228,63 @@
                 <input type="range" id="volumeSlider" min="0" max="100" value="70" aria-label="Volume">
             </div>
         </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Footer Navigation -->
+<nav class="mobileFooterNav" id="mobileFooterNav" aria-label="Mobile navigation">
+    <button type="button" class="footerNavBtn active" data-tab="home">
+        <img class="invert" src="home.svg" alt="">
+        <span>Home</span>
+    </button>
+    <button type="button" class="footerNavBtn" data-tab="search">
+        <img class="invert" src="search.svg" alt="">
+        <span>Search</span>
+    </button>
+    <button type="button" class="footerNavBtn" data-tab="library">
+        <img class="invert" src="playlist.svg" alt="">
+        <span>Your Library</span>
+    </button>
+    <button type="button" class="footerNavBtn" id="mobileCreateFooterBtn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Create</span>
+    </button>
+</nav>
+
+<!-- Card Three-Line Options Bottom Sheet -->
+<div class="optionsModal" id="cardOptionsModal">
+    <div class="optionsSheet">
+        <div class="sheetHandle"></div>
+        <div class="optionsHeader">
+            <img id="optionsThumb" src="songs/cs/cover.jpg" alt="">
+            <div class="optionsMeta">
+                <div id="optionsTitle">Song Title</div>
+                <div id="optionsSubtitle">Artist</div>
+            </div>
+            <button type="button" class="closeOptionsBtn" id="closeOptionsModal" aria-label="Close options">&times;</button>
+        </div>
+        <div class="optionsList" id="cardOptionsList"></div>
+    </div>
+</div>
+
+<!-- Add Song to Playlist Picker Modal -->
+<div class="optionsModal" id="addToPlaylistModal">
+    <div class="optionsSheet">
+        <div class="sheetHandle"></div>
+        <div class="optionsHeader">
+            <div class="optionsMeta">
+                <div id="pickerTitle">Add to Playlist</div>
+                <div id="pickerSongName">Choose a playlist</div>
+            </div>
+            <button type="button" class="closeOptionsBtn" id="closePickerModal" aria-label="Close picker">&times;</button>
+        </div>
+        <div class="pickerCreateRow">
+            <button type="button" id="pickerCreatePlaylistBtn" class="confirmModalBtn pickerCreateBtn">+ Create New Playlist</button>
+        </div>
+        <div class="optionsList pickerList" id="playlistPickerList"></div>
     </div>
 </div>
 
